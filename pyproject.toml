@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "brandvoice-agent"
+version = "0.1.0"
+description = "Reviews marketing copy against a brand guide: banned terms, tone metrics, unsubstantiated claims, and rewrite suggestions."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Matt Ritterspach", email = "matt@agostocapital.io" }]
+dependencies = [
+    "anthropic>=0.40",
+    "pydantic>=2.5",
+    "click>=8.1",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+brandvoice-agent = "brandvoice_agent.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
